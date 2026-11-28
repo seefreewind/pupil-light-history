@@ -8,3 +8,4 @@ repository-code: "https://github.com/seefreewind/pupil-light-history"
 version: "1.0.0"
 date-released: "2026-11-28"
 license: MIT
+doi: "10.5281/zenodo.24622095"

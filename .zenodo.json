@@ -21,5 +21,6 @@
       "relation": "isDerivedFrom",
       "scheme": "doi"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.24622095"
 }

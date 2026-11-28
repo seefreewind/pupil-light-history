@@ -5,11 +5,11 @@
   },
   {
     "path": ".zenodo.json",
-    "sha256": "3fbcd5d6aaac312a9d4711c4bb5a325e388eb2b011a5880914a9941f8bcc3420"
+    "sha256": "1e16f66f4f859a15ba2f2d2360a81eb1f305c301f728a3d1c41f99e4786850f2"
   },
   {
     "path": "CITATION.cff",
-    "sha256": "431086a4442a12f08bfe475da890bf8c92c5e827f8fa098a7e676aa8a2b2e0d6"
+    "sha256": "11f7f51430a56bbb31475f9790ae9b3a567cf772436988d5b05802c8d52f41c1"
   },
   {
     "path": "LICENSE",
@@ -21,7 +21,7 @@
   },
   {
     "path": "README.md",
-    "sha256": "fc028bda579a0af4e0b046f98bed17f97015f59c777d2e87404c11281d1b34bc"
+    "sha256": "79bd94d8f081da88832f47413101e5125c13c15dfdca2836b42919aa4b1c1535"
   },
   {
     "path": "compare_reproduction.py",
