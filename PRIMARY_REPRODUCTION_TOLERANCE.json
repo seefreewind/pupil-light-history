@@ -1,0 +1,1 @@
+{"frozen_before_execution":true,"absolute_tolerance":1e-10,"relative_tolerance":1e-10,"identity_keys":"exact (id, sample_nr); row_id, original source file and fold exact","policy":"Any exceedance fails comparison; never increase tolerance after results."}

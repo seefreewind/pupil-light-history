@@ -1,14 +1,14 @@
 {
   "title": "Pupil-Light-History: reproducible pupil diameter prediction analyses",
   "upload_type": "software",
-  "description": "Code, archived numeric outputs, frozen indices and openly licensed processed source data for participant-held-out pupil diameter prediction with recent personal light exposure. Primary comparison: 83 participants, 9338 observations, participant-equal MAE reduction 0.1290417462 mm, conditional 95% interval 0.1088050971\u20130.1496708080 mm. Includes prespecified and later supplementary analyses; a single-cohort study, not external validation.",
+  "description": "Code, archived numeric outputs, frozen indices and openly licensed processed source data for participant-held-out pupil diameter prediction with recent personal light exposure. Primary comparison: 83 participants, 9338 observations, participant-equal MAE reduction 0.1290417462 mm, conditional 95% interval 0.1088050971–0.1496708080 mm. Includes prespecified and later supplementary analyses; a single-cohort study, not external validation. Version 1.0.1 adds a standalone frozen-primary reproduction entry and keyed archive comparison. Original software is MIT; processed source and derived numerical data are CC BY 4.0; independent third-party notices remain applicable. These licences apply by component as detailed in NOTICE.md. Original scientific inputs, models and results are unchanged.",
   "creators": [
     {
       "name": "Pupil-Light-History"
     }
   ],
-  "license": "mit",
-  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "version": "1.0.1",
   "publication_date": "2026-11-28",
   "related_identifiers": [
     {
@@ -22,5 +22,5 @@
       "scheme": "doi"
     }
   ],
-  "doi": "10.5281/zenodo.24622095"
+  "doi": "10.5281/zenodo.24625482"
 }
