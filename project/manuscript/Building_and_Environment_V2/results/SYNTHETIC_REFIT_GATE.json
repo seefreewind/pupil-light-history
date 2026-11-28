@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "frequency_vs_explicit_copies_max_abs_error": {
+    "M0": 2.6645352591003757e-15,
+    "MH": 3.552713678800501e-15,
+    "M1": 1.7763568394002505e-15
+  },
+  "duplicate_identity_folds_checked": true,
+  "evaluation_frequency_check": true,
+  "delta_sign_positive_and_negative": true
+}

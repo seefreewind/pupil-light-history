@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Please cite this software and the underlying Lazar and Watson--Yellott publications. Replace placeholder author metadata before archiving."
+title: "Bounded melanopic pupil model"
+type: software
+version: 0.1.0
+authors:
+  - family-names: "TO BE COMPLETED"
+    given-names: "Project authors"
+license: MIT
+references:
+  - type: article
+    title: "Regulation of pupil size in natural vision across the human lifespan"
+    authors:
+      - family-names: "Lazar"
+        given-names: "Rafael"
+      - family-names: "Degen"
+        given-names: "Josefine"
+      - family-names: "Fiechter"
+        given-names: "Ann-Sophie"
+      - family-names: "Monticelli"
+        given-names: "Aurora"
+      - family-names: "Spitschan"
+        given-names: "Manuel"
+    journal: "Royal Society Open Science"
+    year: 2024
+    volume: 11
+    issue: 6
+    doi: "10.1098/rsos.191613"
+  - type: article
+    title: "A unified formula for light-adapted pupil size"
+    authors:
+      - family-names: "Watson"
+        given-names: "Andrew B."
+      - family-names: "Yellott"
+        given-names: "John I."
+    journal: "Journal of Vision"
+    year: 2012
+    volume: 12
+    issue: 10
+    doi: "10.1167/12.10.12"
+

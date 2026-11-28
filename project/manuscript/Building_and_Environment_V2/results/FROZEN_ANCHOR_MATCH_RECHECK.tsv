@@ -1,0 +1,6 @@
+analysis_status	spec	anchors	pairs	people	anchor_exact	pair_exact	min_anchor_gap_seconds
+POST_BENV_V1_SUPPLEMENTARY	60s_D0.30_cal0.10	958	87	57	True	True	70
+POST_BENV_V1_SUPPLEMENTARY	60s_D0.30_cal0.05	958	43	36	True	True	70
+POST_BENV_V1_SUPPLEMENTARY	60s_D0.30_cal0.02	958	16	13	True	True	70
+POST_BENV_V1_SUPPLEMENTARY	60s_D0.50_cal0.10	716	55	48	True	True	70
+POST_BENV_V1_SUPPLEMENTARY	30s_D0.30_cal0.10	1135	116	65	True	True	40

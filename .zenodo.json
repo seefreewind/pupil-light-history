@@ -1,0 +1,25 @@
+{
+  "title": "Pupil-Light-History: reproducible pupil diameter prediction analyses",
+  "upload_type": "software",
+  "description": "Code, archived numeric outputs, frozen indices and openly licensed processed source data for participant-held-out pupil diameter prediction with recent personal light exposure. Primary comparison: 83 participants, 9338 observations, participant-equal MAE reduction 0.1290417462 mm, conditional 95% interval 0.1088050971\u20130.1496708080 mm. Includes prespecified and later supplementary analyses; a single-cohort study, not external validation.",
+  "creators": [
+    {
+      "name": "Pupil-Light-History"
+    }
+  ],
+  "license": "mit",
+  "version": "1.0.0",
+  "publication_date": "2026-11-28",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/seefreewind/pupil-light-history",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.24230848.v3",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "analysis_status": "POST_BENV_V1_SUPPLEMENTARY",
+  "source_commit": "9d60b21d3a5093466266d1a338c6cab88bfa2c2d",
+  "source_formula": "b0 + b_age*(age-30)/10 + (A0 + A_age*(age-30)/10) / (1+(E/E50)^gamma)",
+  "implementation": "Unmodified author R prediction, objective, constraints, optimization and bin-summary functions. Four starts, original source first-CV-repeat fold-specific seeds; nloptr SLSQP and numDeriv.",
+  "fitting_unit": "Author participant-by-mEDI-decade medians formed ONLY from each original outer-training subset of the fixed 9338 rows, breaks [1,10,100,1000,10000,Inf); equal total training weight per person.",
+  "evaluation_unit": "All 9338 original individual held-out points, person-equal MAE. Source main publication assessed 10082 rows summarized to bins; its reported MAE is not compared numerically as the same estimand.",
+  "no_full_cohort_parameters": true,
+  "status_note": "Latest verifiable public formula and source code; do not claim peer-reviewed publication if no linked journal version is found."
+}

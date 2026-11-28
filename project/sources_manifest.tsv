@@ -1,0 +1,13 @@
+path	DOI	version	source_url	bytes	sha256	retrieved_date
+data/raw/merged_data_incl.csv	10.6084/m9.figshare.24230848.v3	v3	https://ndownloader.figshare.com/files/45842568	30396527	8da5d1ff490b4f741e686e2903f8d16493042f4c69859ccca83e402fd9f737bd	2026-11-24
+data/raw/sat_files.csv	10.6084/m9.figshare.28176839.v1	v1	https://ndownloader.figshare.com/files/51584894	13931	870ecb02f7c436a25c573e3989c31c73e2bce9d66ce65696978c040e2a58f6b4	2026-11-24
+data/raw/sum_tab.pdf	10.6084/m9.figshare.28176839.v1	v1	https://ndownloader.figshare.com/files/51585128	320804	8361361ee5383e8eb3de406e099abcaf63bd8000de31c8fcfafcae4b44024e40	2026-11-24
+data/raw/sample_phase_tab.pdf	10.6084/m9.figshare.28176839.v1	v1	https://ndownloader.figshare.com/files/51585131	537315	d77575f8ef93d0bbce9d15d3008a9845b22b8bbec9bf1d51b020beb70a0b9a55	2026-11-24
+data/raw/processed_metadata.json	10.6084/m9.figshare.24230848.v3	v3	https://api.figshare.com/v2/articles/24230848/versions/3	6223	f099c0b506406625272d949ce5b3628a37f9b3f6f3178f5fe0d7e33fd02a8aef	2026-11-24
+data/raw/raw_metadata.json	10.6084/m9.figshare.28176839.v1	v1	https://api.figshare.com/v2/articles/28176839/versions/1	16870	24c9ccab6b438f6b2a2638a5e21082cafb05892aa1f97b5349f3629376f9de85	2026-11-24
+literature/registered.html	10.1098/rsos.191613	2024 published	https://pmc.ncbi.nlm.nih.gov/articles/PMC11295891/	312886	c674e1cd91eba04d575e4e70aee26eca65c6830a31c3021181635f1bf9311f67	2026-11-24
+literature/data_paper.html	10.1038/s41597-026-07816-w	2026 published	https://www.nature.com/articles/s41597-026-07816-w	523689	d064617874c373e6703ebaf2d3bd295e0c5d28de379b76f96448bd4e6d729a1f	2026-11-24
+literature/conference2022.html	10.3390/clockssleep4020026	2022 proceedings §2.8	https://pmc.ncbi.nlm.nih.gov/articles/PMC9222042/	189984	97b86eab785b8627347e15d60bdc7ef2bb06e2eba5c68dca8a708ab4cbbe3e89	2026-11-24
+literature/preprint_alt.html	10.64898/2026.08.05.742771	v1	https://biorxiv.org/content/10.64898/2026.08.05.742771v1.full	176911	b98b7635249ae2d75ccf89cb228a7fabcfd733ccb2edcc1e93fdad97dd2d6b13	2026-11-24
+literature/biorxiv_versions.json	10.64898/2026.08.05.742771	API checked 2026-11-24	https://api.biorxiv.org/details/biorxiv/10.64898/2026.08.05.742771	2554	b36c866eb16205299a5a279094d1a8143a064868e064211bfa399599f86bf9a7	2026-11-24
+literature/pan_author.html	10.1016/j.buildenv.2025.113887	author institution abstract	https://research.polyu.edu.hk/en/publications/pupil-dynamic-adaptation-in-response-to-environmental-luminance-a/	59060	a986d4c929bec73a1360907abe62d2db5ac92290c60ffd6e27008a61825ed65d	2026-11-24

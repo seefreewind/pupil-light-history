@@ -1,0 +1,7 @@
+analysis_status	scene	status	reason	inference_from_light_or_order
+POST_PHASE2_ENGINEERING_SUPPLEMENTARY	indoor	UNKNOWN	No reliable time-point-joinable source label in processed table or author categorisation code; coarse Field label only	False
+POST_PHASE2_ENGINEERING_SUPPLEMENTARY	outdoor	UNKNOWN	No reliable time-point-joinable source label in processed table or author categorisation code; coarse Field label only	False
+POST_PHASE2_ENGINEERING_SUPPLEMENTARY	indoor_outdoor_transition	UNKNOWN	No reliable time-point-joinable source label in processed table or author categorisation code; coarse Field label only	False
+POST_PHASE2_ENGINEERING_SUPPLEMENTARY	daylight	UNKNOWN	No reliable time-point-joinable source label in processed table or author categorisation code; coarse Field label only	False
+POST_PHASE2_ENGINEERING_SUPPLEMENTARY	electric_lighting	UNKNOWN	No reliable time-point-joinable source label in processed table or author categorisation code; coarse Field label only	False
+POST_PHASE2_ENGINEERING_SUPPLEMENTARY	reading_screen	UNKNOWN	No reliable time-point-joinable source label in processed table or author categorisation code; coarse Field label only	False

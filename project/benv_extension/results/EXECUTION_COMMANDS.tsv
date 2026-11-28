@@ -1,0 +1,5 @@
+command	evidence	status
+bash benv_extension/run_benv.sh	benv_extension/logs/full_entry.log	EXIT_0
+/Users/zy/.codex/tools/scientific-python/bin/python -B manuscript/Building_and_Environment/10_reproducibility_package/run_compute.py	benv_extension/logs/standalone_rerun.log	PASS
+render_docx.py <DOCX> --output_dir benv_extension/qa/<main|title|cover|highlights> --emit_pdf	benv_extension/logs/render_*_final.log	ALL_PAGES_VISUALLY_CHECKED
+/Users/zy/.codex/tools/scientific-python/bin/python -B benv_extension/src/verify.py	benv_extension/results/FINAL_VERIFICATION.json	PASS

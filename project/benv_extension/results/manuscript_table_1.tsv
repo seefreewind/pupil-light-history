@@ -1,0 +1,6 @@
+Model	MAE (mm)	95% conditional interval	Analysis
+M0	0.637530	0.600980 to 0.675738	Frozen primary
+MH	0.528876	0.490032 to 0.569836	Frozen primary
+M1	0.508488	0.469283 to 0.552032	Frozen primary
+MH_geo	0.499036	0.457995 to 0.543215	Post-Phase-1 supplementary
+M1_arith	0.532142	0.494154 to 0.573631	Post-Phase-1 supplementary

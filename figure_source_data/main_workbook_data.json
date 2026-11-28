@@ -1,0 +1,258 @@
+[
+  {
+    "name": "Table1_Models",
+    "title": "Participant-held-out performance of prespecified and supplementary prediction models.",
+    "unit": "mm",
+    "uncertainty": "All models include age. Participant-equal MAE uses the same 83 participants and 9,338 observations and original outer folds. Intervals are 95% conditional participant-bootstrap intervals from 5,000 whole-person resamples of saved out-of-fold predictions. M0\u2212M1 is the sole prespecified primary comparison. MHgeo and M1arith are post hoc representation controls. The post hoc public bounded baseline retains source-author participant-by-light-bin median fitting units; this differs from the participant-weighted rowwise Ridge objective of the spline models. Its coefficients are estimated using outer-training participants only; it is not an external validation.",
+    "stage": "Prespecified M0/MH/M1; other models post hoc",
+    "source": "A_results.tsv; B2_results.tsv; BOUNDED_COMPARISON_SUMMARY.tsv",
+    "columns": [
+      "Model",
+      "Light exposure input",
+      "MAE_mm",
+      "lower95_mm",
+      "upper95_mm",
+      "Analysis status",
+      "participants",
+      "observations"
+    ],
+    "rows": [
+      [
+        "M0",
+        "Current mEDI",
+        0.637529591545988,
+        0.6009798457871787,
+        0.6757378592497619,
+        "Prespecified",
+        83,
+        9338
+      ],
+      [
+        "MH",
+        "Arithmetic historical mean",
+        0.5288762295801368,
+        0.4900323805585425,
+        0.5698364673853638,
+        "Prespecified",
+        83,
+        9338
+      ],
+      [
+        "M1",
+        "Current mEDI + geometric-history contrast",
+        0.5084878453134459,
+        0.469282667170249,
+        0.5520319722555582,
+        "Prespecified",
+        83,
+        9338
+      ],
+      [
+        "MHgeo",
+        "Geometric historical mean",
+        0.4990363719387676,
+        0.4579946940293599,
+        0.5432152803033456,
+        "Post hoc",
+        83,
+        9338
+      ],
+      [
+        "M1arith",
+        "Current mEDI + arithmetic-history contrast",
+        0.5321421365813532,
+        0.4941542422650491,
+        0.5736306992454521,
+        "Post hoc",
+        83,
+        9338
+      ],
+      [
+        "Public bounded",
+        "Current mEDI",
+        0.6495624086341057,
+        0.6097928404479338,
+        0.6930686688470699,
+        "Post hoc",
+        83,
+        9338
+      ]
+    ]
+  },
+  {
+    "name": "Table2_Direction",
+    "title": "Direction-specific signed prediction errors in within-person matched exposure episodes.",
+    "unit": "mm; signed observed minus predicted",
+    "uncertainty": "57 participants; 87 within-person pairs; |D6| \u2265 0.30; current log10(mEDI) caliper \u2264 0.10. Errors are observed minus predicted diameter in mm. Positive signed bias indicates underprediction. Errors are first averaged within direction and participant, then equally across contributing participants. All intervals are paired 95% conditional participant-bootstrap intervals from the saved predictions. Both direction-specific error and brightening-minus-dimming difference are signed quantities, not MAE. M0, MH and M1 are original models; MHgeo and M1arith are post hoc controls. The M1 dimming mean remains positive.",
+    "stage": "Original matched set; post hoc representation controls",
+    "source": "benv_extension/results/D_direction_mm_all.tsv",
+    "columns": [
+      "Model",
+      "Brightening",
+      "Brightening_lower95",
+      "Brightening_upper95",
+      "Dimming",
+      "Dimming_lower95",
+      "Dimming_upper95",
+      "Brightening_minus_dimming",
+      "Gap_lower95",
+      "Gap_upper95",
+      "participants",
+      "pairs"
+    ],
+    "rows": [
+      [
+        "M0",
+        1.1630337808955804,
+        0.8827903087375657,
+        1.4504872655907552,
+        -0.8247317420451648,
+        -0.9868692565334944,
+        -0.6781153761555966,
+        1.9877655229407452,
+        1.675468085595631,
+        2.3190505902595047,
+        57,
+        87
+      ],
+      [
+        "MH",
+        0.4949845653719253,
+        0.1867203519991485,
+        0.8045570374172227,
+        -0.1231666086367444,
+        -0.2401577960408697,
+        -0.016235513748472,
+        0.6181511740086699,
+        0.3205007379425813,
+        0.9325486632669768,
+        57,
+        87
+      ],
+      [
+        "M1",
+        0.1558004357589461,
+        -0.107701874565597,
+        0.4301883789066514,
+        0.1927385107637535,
+        0.0628813379773897,
+        0.3156023982781308,
+        -0.0369380750048073,
+        -0.3212314667339603,
+        0.2710714393611716,
+        57,
+        87
+      ],
+      [
+        "MHgeo",
+        0.4021003804760167,
+        0.1232463937313382,
+        0.6769718744317339,
+        -0.0899315658706022,
+        -0.2106616666950146,
+        0.0199559060322998,
+        0.492031946346619,
+        0.2146421917339955,
+        0.7867506028794898,
+        57,
+        87
+      ],
+      [
+        "M1arith",
+        0.3181478253717804,
+        0.0135563194741888,
+        0.6304265045908772,
+        0.0796678762333446,
+        -0.0441215317170902,
+        0.1985469243707038,
+        0.2384799491384358,
+        -0.0786650985718078,
+        0.568713726946526,
+        57,
+        87
+      ]
+    ]
+  },
+  {
+    "name": "Table3_Metrics",
+    "title": "Matched evaluation of photopic and melanopic exposure representations on identical observations.",
+    "unit": "mm",
+    "uncertainty": "All rows use identical 83 participants, 9,338 observations and original participant-held-out folds. Part A differences are photopic minus melanopic MAE: positive values favour the mEDI model. Part B differences are current-only minus current-plus-history MAE: positive values favour adding history. Intervals are paired 95% conditional participant-bootstrap intervals from 5,000 fixed-prediction resamples. The metric comparison is post hoc; the mEDI history gain repeats the sole prespecified primary contrast. All models include age. PH and MHgeo use geometric historical means.",
+    "stage": "Post hoc common-point metric comparison; primary contrast reused",
+    "source": "benv_extension/results/B_metric_summary.tsv",
+    "columns": [
+      "Part",
+      "Representation_or_comparison",
+      "Photopic_MAE_mm",
+      "Melanopic_MAE_mm",
+      "Paired_difference_mm",
+      "lower95_mm",
+      "upper95_mm",
+      "participants",
+      "observations",
+      "Sign_definition"
+    ],
+    "rows": [
+      [
+        "A",
+        "Current only",
+        0.6376465463249718,
+        0.637529591545988,
+        0.0001169547789836,
+        -0.004439215659703,
+        0.0046249477493382,
+        83,
+        9338,
+        "Photopic minus melanopic MAE"
+      ],
+      [
+        "A",
+        "Geometric historical mean",
+        0.5101567737254358,
+        0.4990363719387676,
+        0.0111204017866683,
+        0.0052612744912749,
+        0.0171914507851634,
+        83,
+        9338,
+        "Photopic minus melanopic MAE"
+      ],
+      [
+        "A",
+        "Current plus history contrast",
+        0.516489350819812,
+        0.5084878453134459,
+        0.008001505506366,
+        0.0026133033904545,
+        0.0132589953702204,
+        83,
+        9338,
+        "Photopic minus melanopic MAE"
+      ],
+      [
+        "B",
+        "Photopic history gain",
+        null,
+        null,
+        0.1211571955051599,
+        0.1009326667594426,
+        0.1418699518437765,
+        83,
+        9338,
+        "Current only minus current + history MAE"
+      ],
+      [
+        "B",
+        "mEDI history gain",
+        null,
+        null,
+        0.1290417462325422,
+        0.1088050970925283,
+        0.1496708080479639,
+        83,
+        9338,
+        "Current only minus current + history MAE"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "stage": "BENV_V2_MAJOR_REVISION",
+  "analysis_status": "POST_BENV_V1_SUPPLEMENTARY",
+  "frozen_at_utc": "2026-11-24T11:57:39.694457+00:00",
+  "MANUSCRIPT_REVISION_AUTHORIZATION": true,
+  "LIMITED_ROBUSTNESS_ANALYSIS_AUTHORIZATION": true,
+  "PRIMARY_ESTIMAND_MODIFICATION_AUTHORIZATION": false,
+  "NEW_EXPERIMENT_AUTHORIZATION": false,
+  "SUBMISSION_AUTHORIZATION": false,
+  "primary_preserved": "83 people; 9338 exact keys; original folds; M0-M1; alpha .01",
+  "published_baseline": "Obtain the latest verifiable author formula/code. If reproducible, refit within each original outer training fold on its 9338-point training subset, equal person weights; report any intentional departure from source bin-level fitting. No full-cohort coefficients. Otherwise NOT_REPRODUCIBLE; no alternative search.",
+  "refit_bootstrap": {
+    "attempts": 1000,
+    "seed": 20261126,
+    "unit": "83 participant IDs with replacement; frequency vector multinomial(83,1/83)",
+    "folds": "Each original ID and all its multiplicity remain in the original unique outer fold. No splitting duplicate IDs.",
+    "models": [
+      "M0",
+      "MH",
+      "M1"
+    ],
+    "alpha": 0.01,
+    "training_weight": "frequency_i / (sum_training_frequency * n_i); sums to one; unsampled people absent",
+    "evaluation": "mean of held-out per-person MAE weighted by sampled frequency, divided by 83; positive M0-M1 favours history",
+    "transform": "Every replicate and outer fold refits input/design standardization, spline support and all coefficients from sampled training participants only.",
+    "failures": "Exactly 1000 attempted frequency draws; never replace failed draws. Empty test fold is skipped. Empty training fold, nonfinite data/prediction, failed fit or missing sampled-person prediction invalidates the entire replicate and all model contrasts, with reason recorded. Summarize successful replicates and failure fraction; with fewer than 950 successful replicates no interval interpretation, report failure evidence.",
+    "interval": "2.5th and 97.5th percentiles of successful complete replicate CV contrasts; sensitivity for empirical participant resampling and refitting conditional on original fold labels and acquisition cohort, not external validation.",
+    "synthetic_gate": "Before numeric refitting, verify frequency weights equal explicit duplicated-person copies, train/test identity isolation, normalized weights, and positive/negative contrast sign."
+  },
+  "conditional_bootstrap": {
+    "replicates": 5000,
+    "seed": 20261124,
+    "preserve_original": true
+  },
+  "examples": "Select lexicographically first participant ID with at least 100 current-valid Field exposure points and at least one frozen principal pair. Plot all that participant Field times, actual records and OOF predictions; eligibility uses light/missingness/pair identities, never outcome values or model benefit.",
+  "scope": "Only the two authorized new modelling analyses; descriptive matching and representative exposure plots; no additional windows, algorithms or significance search."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "REPRODUCIBLE_AUTHOR_CODE",
+  "source_commit": "9d60b21d3a5093466266d1a338c6cab88bfa2c2d",
+  "formula_max_absolute_error": 5.329070518200751e-15,
+  "folds": 10,
+  "finite_predictions": 9338,
+  "failed_folds": 0,
+  "test_predictions_below_1": 0,
+  "test_predictions_above_9": 0,
+  "minimum_prediction": 1.75208933677286,
+  "maximum_prediction": 6.05636092986984,
+  "source_publication_status": "Latest verifiable full text is bioRxiv v1, 11 August 2026; no formal journal publication verified."
+}

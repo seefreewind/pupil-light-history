@@ -1,0 +1,144 @@
+[
+  {
+    "title": "S1. Sources, populations and analysis chronology",
+    "items": [
+      [
+        "Processed data and archive",
+        "The analysis uses merged_data_incl.csv from Lazar and Spitschan’s Preprocessed data and laboratory log files, figshare DOI 10.6084/m9.figshare.24230848.v3, version 3, released 24 April 2024; file ID 45842568, 30,396,527 bytes. The raw image/spectral archive is a distinct release, DOI 10.6084/m9.figshare.28176839.v1, version 1, released 2 March 2025. Both are CC BY 4.0. Only its saturation list and recording summaries were used. No large image/spectrum archive was reprocessed."
+      ],
+      [
+        "Identity and processing",
+        "The processed CSV SHA-256 is 8da5d1ff490b4f741e686e2903f8d16493042f4c69859ccca83e402fd9f737bd. The author correction/merge script at commit 9729220658c5b9aa897c7fbc92381c9974af8155 identifies corrected phot_lux and Mel_EDI fields; MelIrrad is separate. The source correction interpolates defective pixels while preserving previous quality-excluded missing data. Exact original and new file identities are retained in manifests."
+      ],
+      [
+        "Verified demographics and timing",
+        "83 people; age mean 35.6988, SD 17.1605, median 28, IQR 22–45, range 18–87 years; 43 author-labelled female and 40 male participants. Contact-lens use is recorded for 16 people; this conflicts with a blanket statement in the later model preprint, so no “none wore lenses” claim is made. Scheduled field work was approximately 25–35 minutes. Retained nominal first-to-last sample spans have median 32.8333 minutes and range 25.0–37.8333. Demographic and duration tables are archived."
+      ],
+      [
+        "Scientific chronology",
+        "Prespecified primary: M0 versus M1, original 83 people, 9,338 observations and ten folds. Prespecified secondary: original directional specifications, 30-second eligibility and alternative partitions. Previously completed post hoc work: historical-summary controls, tuning, common-window/elapsed-time/fallback/range checks and photopic/area comparisons. New revision analyses are labelled POST_BENV_V1_SUPPLEMENTARY in machine records. No claim of pre-unblinding registration is made for them. The primary estimand and results are unchanged."
+      ]
+    ]
+  },
+  {
+    "title": "S2. Eligibility, anchors and matching",
+    "items": [
+      [
+        "Nominal history and missingness",
+        "Corrected filenames define participant sample order and nominal ten-second spacing. Reset a light sequence at person/phase/sample discontinuities. Require finite positive non-saturated current light and six immediately preceding valid light samples; then require current pupil diameter. Past pupil missingness does not invalidate light history. Field=16,481, complete light histories=14,877, excluded for current missing pupil=5,539, primary=9,338. Of 10,082 jointly current-valid points, 744 lack complete history. There are 6,870 retained windows containing at least one past missing pupil."
+      ],
+      [
+        "Direction and earliest anchors",
+        "D6 is current log10(mEDI) minus the mean of the preceding six log10 values. Principal directions require D6≥0.30 or D6≤−0.30. A directional episode is a continuous same-sign threshold category within one valid light sequence. Below-threshold/invalid history, direction or sequence change resets its anchor eligibility; missing current pupil does not reset the light episode. Scan chronologically for the earliest pupil-available anchor with sample_nr−last_anchor>6; thus at least 70 nominal seconds separate retained anchors across both directions. One anchor is used per episode. An initially too-close point can be followed by a later eligible point in that episode. Three-sample anchors use >3 and at least 40 seconds."
+      ],
+      [
+        "Assignment",
+        "Within each person, bipartite matching is without replacement. Admissible edges have absolute current log10 distance≤caliper. Dummy cost=(min(n_bright,n_dark)+1)×(caliper+1); invalid edges cost three times that penalty. Solve maximum cardinality first, minimum total admissible distance second, then chronological lexicographic tie resolution with 1e−10 total-cost tolerance. This reproduces the original frozen anchor and pair indices exactly in memory for all five sets, without writing them."
+      ],
+      [
+        "Actual pairs",
+        "Five specifications: 60 s / |D|≥0.30 / 0.10:57 people,87 pairs; 0.05:36,43; 0.02:13,16; |D|≥0.50 / 0.10:48,55; original 30 s /0.30/0.10:65,116 on 9,667 eligible points. Principal absolute log-distance median=0.0501949, IQR=0.030081–0.072507, maximum=0.099710. Signed bright−dark log-distance mean=0.005018, median=0.011027; 50 positive and 37 negative pairs. Current mEDI median=363.1126 versus350.5731 lx. All actual endpoint and distance values are saved."
+      ],
+      [
+        "Residual summaries",
+        "Reuse full-set out-of-fold predictions without matched-subset refitting. Error=observed−predicted. Average within person separately by direction, then equally across contributing people. The paired gap is bright−dark within person. Absolute group mean bias reduction takes absolute values after group aggregation, not per observation. The two biases must be assessed relative to zero independently."
+      ]
+    ]
+  },
+  {
+    "title": "S3. Frozen prediction structure and retained comparisons",
+    "items": [
+      [
+        "Spline basis",
+        "Weighted StandardScaler first transforms age and log exposure using training people only. SplineTransformer(n_knots=4,degree=3,knots=uniform,include_bias=False,extrapolation=linear) yields five columns per marginal. Both marginals and 25 tensor products form 35 columns. M1 adds two columns from a degree-2, two-knot spline of training-standardised D6. All resulting columns are training-weight-standardised again. Knot supports are training extrema; no test information is used."
+      ],
+      [
+        "Objective and weights",
+        "Ridge minimises Σw_r(y_r−b−Z_rβ)²+0.01Σβ_j², unpenalised intercept, solver=svd. For P training people and n_i eligible rows, w_r=1/(P n_i); total training weight=1. M0:age/current log mEDI; MH:age/log arithmetic historical mean; M1:M0+D6. MHgeo substitutes mean historical logs in MH. M1arith substitutes current log minus log arithmetic history in M1. Linear spline extrapolation and untruncated predictions are retained. Every compared key has one finite prediction per model; failed models do not silently delete rows."
+      ],
+      [
+        "Photopic comparison",
+        "All 9,338 points qualify for current and six preceding photopic/mEDI values. P0/PH/P1 share all structural choices with corresponding mEDI models. Both historical-mean comparisons use geometric summaries, so MH_joint equals MHgeo. Previously fitted mEDI common-point predictions reproduce saved originals within 1e−12 mm. Direct paired contrasts are retained regardless of direction."
+      ],
+      [
+        "Retained robustness",
+        "Alternative partition seeds:20261125–20261129. Nested inner grouped five-fold alpha candidates:0.0001,0.001,0.01,0.1,1; inner seed2026112400+outer_fold. Common 30/60-second comparison uses identical 9,338 rows. Elapsed-field-time adjustment uses a quadratic three-uniform-knot spline of nominal time since field start, with training standardisation and original alpha; no future total-duration normalisation. [1,9]mm clipping is diagnostic, not an absolute physiological limit. Area uses πd²/4 rowwise from positive saved diameters, no separate fit; it is not a separate validated endpoint."
+      ]
+    ]
+  },
+  {
+    "title": "S4. Public bounded-model re-estimation",
+    "items": [
+      [
+        "Retrieved version",
+        "Latest verifiable full text: bioRxiv version1, 11 August2026, DOI10.64898/2026.08.05.742771. A formal journal version was not verified. Author repository tscnlab/Spitschan_OphthalmicPhysiolOpt_2026 at commit9d60b21d3a5093466266d1a338c6cab88bfa2c2d. Twelve small formula/fitting/validation/data-cleaning/test/documentation files were retrieved with individual hashes. No unrelated alternative model search was undertaken."
+      ],
+      [
+        "Full equation",
+        "d(E,a)=b0+b_a z+(A0+A_a z)/(1+(E/E50)^γ), z=(a−30)/10. The source parameters D_bright_30,A_30,beta_bright,beta_A,E50,gamma map to those symbols. A0,E50,γ use log optimisation parameters. Bounds: b0∈[1,7],A0∈[0.01,8],b_a,A_a∈[−1.5,1.5],E50∈[0.01,10^7],γ∈[0.03,8]. Endpoint constraints keep bright/dark asymptotes between 1 and 9 mm and positive amplitude over the actual outer-training age range."
+      ],
+      [
+        "Training unit and optimisation",
+        "The unchanged author helper summarises outer-training data to each participant’s median exposure and diameter per mEDI decade [1,10),[10,100),[100,1000),[1000,10000),[10000,∞). A person’s populated bins share equal total person weight. Its weighted squared-error objective plus source range penalties is first optimised from four starts by L-BFGS-B, then constrained SLSQP refines the best start with numerical gradients, xtol_rel=1e−8,maxeval=2000. Three source starts are fixed and a fourth uses the source jitter rule. Seeds20260804+100+outer_fold reproduce its first-repeat four-start convention. Source feasibility≤1e−7 and accepted optimiser statuses1–4 are required. Source functions, rather than a new solver approximation, are executed in R."
+      ],
+      [
+        "Isolation and diagnostics",
+        "Only original outer-training people and their eligible rows define bins, age range and coefficients. Fresh coefficients predict individual original held-out points. Published full-cohort coefficients are not used. All ten fits succeeded, yielding9,338 finite predictions, range1.752089–6.056361mm. An arbitrary-coefficient 35-point exposure/age fixture compares source R predictions to an independent closed-form Python calculation; maximum difference5.33e−15mm. Coefficients, training bins and fold checks are saved."
+      ],
+      [
+        "Comparison target",
+        "Evaluation is participant-equal individual-point MAE on the original9,338 rows. Training retains source bin-median loss and therefore is not identical to row-level Ridge training. This is not a replication of the source report’s mainly bin-level MAE, an external validation, or a new independent cohort. Conditional comparisons resample the same people paired across five models."
+      ]
+    ]
+  },
+  {
+    "title": "S5. Participant bootstrap with complete refitting",
+    "items": [
+      [
+        "Protocol before fitting",
+        "Exactly 1,000 attempts, random seed20261126. Each draw samples83 original IDs with replacement, represented by integer frequencies f_i. The original person and every repeated copy keep the original unique outer fold. Unsampled people are absent. Within each replicate/fold, all transforms, knot supports and model coefficients are refitted using sampled training people only. Alpha remains0.01. This is a post hoc uncertainty sensitivity, not a change to the primary estimator."
+      ],
+      [
+        "Frequency weighting",
+        "Training-row weight=f_i/(n_i Σ_training f), summing to1. Frequency-weighted per-person held-out MAEs are summed and divided by 83 for evaluation. Duplicate copies are identical and are never split across train/test. All three models use the same weighted sample and evaluation keys. An empty test fold is skipped. An empty training fold, failed fit, nonfinite result or missing sampled-person prediction invalidates the entire replicate and all contrasts. No redraw replaces failures. Fewer than 950 successes would preclude interval interpretation."
+      ],
+      [
+        "Synthetic gates",
+        "Before outcome refits, a synthetic dataset tested frequency weighting against explicitly duplicated-person copies, normalised evaluation, train/test identity isolation and positive/negative contrast orientation. All passed. The all-frequencies-one reproduction exactly matched original saved M0/MH/M1 predictions, maximum difference0mm. The shared static-basis computational optimisation was separately checked against original frozen fits."
+      ],
+      [
+        "Actual uncertainty target",
+        "All 1,000 draws succeeded; no fit failure or excluded replicate. M0−M1 resampled mean0.125811mm; percentile interval0.104302–0.146983. M0−MH interval0.083995–0.126258; MH−M1 interval0.008484–0.032304. The primary point stays0.129042mm and original conditional interval0.108805–0.149671. Refits describe empirical participant resampling and fitting conditional on original fold labels/acquisition cohort; typical resamples contain fewer unique people and the resampled mean is not a replacement primary point. They do not represent independent external-validation uncertainty."
+      ],
+      [
+        "Saved records",
+        "REFIT_BOOTSTRAP_FREQUENCIES.tsv stores all1,000×83 frequencies. REPLICATES, PERSON_ERRORS and FOLD_CHECKS files retain every attempt, weighted person error, train/test count and isolation check. STATUS and SUMMARY report successes/failures/intervals. Synthetic checks, exact original-OOF reproduction and the frozen revision protocol are archived. Original5,000-resample intervals, seed20261124, remain unchanged."
+      ]
+    ]
+  },
+  {
+    "title": "S6. Coverage, examples and full reproduction",
+    "items": [
+      [
+        "Coverage",
+        "Field denominator16,481; jointly current-valid10,082; complete-history9,338; incomplete-history744. Static S is trained on all current-valid training rows. History H uses M1 fitted on complete-history training rows where available and exactly the same S prediction otherwise. Evaluation shares all10,082 points. Saturated exposure is unknown and not imputed;230 saturated field samples affect63 people. The strategy does not cover all field records."
+      ],
+      [
+        "Deterministic illustration",
+        "Before outcome inspection for selection, require at least 100 current-valid field exposure points and a principal frozen pair. Choose the lexicographically first eligible ID:SP001. All eligible IDs and selection rule are archived. Plot all field exposure times and original eligible observed/predicted diameters, retaining gaps. Neither improvement rank nor outcome values determine selection. No architectural-space, indoor/outdoor-transition or light-source label is inferred."
+      ],
+      [
+        "Software and commands",
+        "Numerical execution:Python3.14.8,NumPy2.5.5,pandas3.1.1,SciPy1.18.1,scikit-learn1.9.1,Matplotlib3.11.2. Bounded model:R4.4.3 with nloptr and numDeriv; R_SESSION_INFO.txt records package versions. New single entry:run_v2.sh inside this V2 folder; packaged numerical rerun uses reproducibility_package/run_reproduce.sh. It verifies packaged input hashes and writes independent rerun outputs. Actual commands, versions, logs and output hashes are retained. BLAS threads are fixed to1 for refitting. Historical rebuilding commands are never invoked."
+      ],
+      [
+        "Evidence and policy access",
+        "Access date24November2026,Asia/Shanghai. DOI identities for all48 V1 references were rechecked against primary metadata; two versioned data citations were added. Full methods/code were obtained for the source bounded model. Pan DOI10.1016/j.buildenv.2025.113887 and Zhang DOI10.1016/j.buildenv.2026.114469 full texts could not be retrieved despite publisher/institution/proxy attempts; comparisons are limited to verified abstracts/snippets. The current official journal guide returned403; its full requirements require author verification. Elsevier’s official generative-AI policy, updatedJune2026, was read. Research and substantive-writing AI assistance is disclosed; exact service builds were not retained."
+      ],
+      [
+        "Human review and availability",
+        "The local code/outputs do not yet constitute a public deposited repository. Original cohort ethics approval does not certify a new secondary-analysis exemption. Authors must confirm names/order/affiliations, actual contributions, ethics determination, funding, competing interests, data/code release rights, all-source and numerical review, journal requirements and final approval. None is automatically certified. No submission was performed."
+      ]
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+analysis_status	Model	MAE (mm)	95% conditional interval (mm)	Analysis
+POST_BENV_V1_SUPPLEMENTARY	M0	0.638	0.601 to 0.676	Prespecified
+POST_BENV_V1_SUPPLEMENTARY	MH	0.529	0.490 to 0.570	Prespecified
+POST_BENV_V1_SUPPLEMENTARY	M1	0.508	0.469 to 0.552	Prespecified
+POST_BENV_V1_SUPPLEMENTARY	MH_geo	0.499	0.458 to 0.543	Post hoc
+POST_BENV_V1_SUPPLEMENTARY	M1_arith	0.532	0.494 to 0.574	Post hoc

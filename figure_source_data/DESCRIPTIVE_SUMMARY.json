@@ -1,0 +1,45 @@
+{
+  "people": 83,
+  "age": {
+    "count": 83.0,
+    "mean": 35.69879518072289,
+    "std": 17.160458618408857,
+    "min": 18.0,
+    "25%": 22.0,
+    "50%": 28.0,
+    "75%": 45.0,
+    "max": 87.0
+  },
+  "sex": {
+    "Female": 43,
+    "Male": 40
+  },
+  "age_bands": [
+    30,
+    18,
+    13,
+    9,
+    8,
+    5
+  ],
+  "duration_nominal": {
+    "count": 83.0,
+    "mean": 32.9277108433735,
+    "std": 2.55762751725008,
+    "min": 25.0,
+    "25%": 31.083333333333336,
+    "50%": 32.833333333333336,
+    "75%": 34.58333333333333,
+    "max": 37.833333333333336
+  },
+  "eligibility": {
+    "field": 16481,
+    "valid_current": 16223,
+    "complete_light_history": 14877,
+    "complete_history_current_pupil_missing": 5539,
+    "evaluation": 9338,
+    "current_both": 10082,
+    "missing_history_current_both": 744,
+    "prior_pupil_missing_but_light_complete": 6870
+  }
+}

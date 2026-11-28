@@ -1,0 +1,4 @@
+analysis_status	task	metric	estimate	lower95	upper95	unit	participants	observations	improved	zero	worsened
+POST_PHASE2_ENGINEERING_SUPPLEMENTARY	C_area_fallback_missing	S	6.9144487455998673	6.091002008041345	7.8026308525409931	mm2	83	744			
+POST_PHASE2_ENGINEERING_SUPPLEMENTARY	C_area_fallback_missing	H	6.9144487455998673	6.091002008041345	7.8026308525409931	mm2	83	744			
+POST_PHASE2_ENGINEERING_SUPPLEMENTARY	C_area_fallback_missing	S_minus_H	0	0	0	mm2	83	744	0	83	0

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Pupil-Light-History: reproducible pupil diameter prediction analyses"
+message: "Please cite this project and the original data source when using this code or data."
+type: software
+authors:
+  - name: "Pupil-Light-History"
+repository-code: "https://github.com/seefreewind/pupil-light-history"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: MIT

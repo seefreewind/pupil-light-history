@@ -1,0 +1,9 @@
+{
+  "attempted": 1000,
+  "successful": 1000,
+  "failed": 0,
+  "elapsed_seconds": 193.00021290779114,
+  "workers": 4,
+  "seed": 20261126,
+  "estimand": "Participant-frequency-weighted original-fold CV risk contrast, with all transforms and coefficients refit; empirical cohort and fold labels fixed."
+}

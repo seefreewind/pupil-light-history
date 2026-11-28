@@ -1,0 +1,68 @@
+{
+  "project": "Pupil-Light-History",
+  "frozen_date": "2026-11-24",
+  "phase": "Phase 0",
+  "PHASE0_AUTHORIZATION": true,
+  "FORMAL_OUTCOME_MODEL_AUTHORIZATION": false,
+  "MANUSCRIPT_AUTHORIZATION": false,
+  "primary_population": "83 participants, all 9338 Field rows with current valid corrected Mel_EDI, six past valid light points, current pupil_available; exact row IDs from window_index.tsv eval6=True",
+  "time": "Reconstructed 10-second grid from corrected source filename and sample_nr, never exact transition times. Strict past t-10,...,t-60. Reset at person/phase/sequence discontinuity or invalid light. Prior pupil absence does not reset light history.",
+  "features": {
+    "x": "log10(current corrected Mel_EDI)",
+    "h_log": "mean(log10(previous 6 corrected Mel_EDI))",
+    "h_arith": "log10(mean(previous 6 corrected Mel_EDI))",
+    "D": "x-h_log",
+    "stable_group": "No stable group. |D|<0.30 called below-direction-threshold only."
+  },
+  "estimand": "mean_over_person(MAE_M0_person - MAE_M1_person) in mm; positive means lower error with history. Each MAE averages that persons identical heldout rows.",
+  "model_formula": {
+    "M0": "intercept + B_age(age) + B_x(x) + all 25 pairwise products B_age_j*B_x_l",
+    "MH": "same basis and tensor interaction as M0, replacing x with h_arith",
+    "M1": "all M0 columns unchanged + B_D(D)"
+  },
+  "basis": {
+    "M0_MH": "Each marginal: cubic B spline, 4 uniformly spaced knots between outer-training input min/max, include_bias=False: 5 basis columns each; 25 tensor products, total 35 plus intercept. Linear extrapolation.",
+    "M1_D": "quadratic B spline, 2 end knots, include_bias=False: 2 columns; linear extrapolation; low flexibility."
+  },
+  "preprocess": "Outer train only: person-balanced weighted mean/SD for each input; then fit spline ranges in outer train; build marginal and interaction columns; weighted StandardScaler of all design columns in outer train. M1 static columns exactly same as M0. No pupil history or outcome-based individual centering.",
+  "fit": "scikit-learn Ridge solver=svd fit_intercept=True alpha=0.01. Objective sum_i[1/(P_train*n_person(i))*(y_i-pred_i)^2]+0.01*sum(beta_j^2). Intercept unpenalized. Weights sum 1 and every training person total 1/P_train. No clipping; report out-of-range predictions as diagnostic in Phase1.",
+  "failure": "Nonfinite features/outcomes, failed SVD, nonfinite coefficients/predictions or missing heldout prediction stop all model comparisons; never delete individual models/rows or silently change formulas. Investigate and version amendment before resuming.",
+  "folds": {
+    "n": 10,
+    "seed": 20261124,
+    "file": "folds.tsv",
+    "algorithm": "age bands 18-24,25-34,35-44,45-54,55-64,65+; sorted participant IDs shuffled within band; assign to folds with minimal band count then minimal total count, seeded random tie break.",
+    "hyperparameters": "Fixed; no outcome tuning. Any later tuning must be nested and participant grouped within outer training only."
+  },
+  "uncertainty": {
+    "unit": "Participant cluster; preserve all times, pairs and model predictions jointly.",
+    "primary": "5000 paired bootstrap replicates of 83 participant delta-MAE values, replacement, percentile 2.5/97.5; seed 20261124. Conditional on fixed folds and fitted OOF predictions; does not include full fitting uncertainty.",
+    "direction": "57 contributing participants, average pair signed error within each person and direction, then average people equally. Error=y-pred. Report bright, dark and bright-minus-dark, joint cluster bootstrap 5000, preserve every pair. No significance success gate.",
+    "partition_sensitivity": "Repeat full participant grouped cross-validation with seeds 20261125,20261126,20261127,20261128,20261129; report five estimates and range separately, not as independent observations or pooled CI."
+  },
+  "pairing": {
+    "primary": "60s |D|>=0.30 caliper0.10",
+    "sensitivities": [
+      "60s .30 .05",
+      "60s .30 .02",
+      "60s .50 .10",
+      "30s .30 .10"
+    ],
+    "anchors": "Chronological scan each person; contiguous segment identity determined by valid direction, segment resets or below-threshold/invalid point; retain earliest current-pupil-available point strictly >window length after previous retained anchor, at most one per contiguous direction segment. Missing current pupil cannot terminate a light-defined directional segment.",
+    "matching": "Within person maximum cardinality bipartite matching, then minimize sum absolute current log10(mEDI) distance; lexicographic sample_nr tie resolution with 1e-10 total cost floating-point tolerance. No replacement; both IDs, sample_nr, mEDI, x, distance retained.",
+    "interpretation": "Sensor-defined light episodes, never confirmed building entries/exits. 0.10 log10 permits 25.89% ratio difference; use 相近当前 mEDI.",
+    "30s_models": "Secondary 30s repetition uses complete3 & pupil_available common to all three models, replaces six-point history with three-point history and D3; same folds and fitting prescription. No use of 60s missingness to select 30s pairs."
+  },
+  "scope": "New participants within this cohort; complete valid light histories and measurable pupils. Fixed task sequence, gaze/near work and saturation limit interpretation. No cross-building external validation, melanopsin causal mechanism, or specific dimming-time recommendation.",
+  "implementation": {
+    "python": "3.14",
+    "versions": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    },
+    "model_code": "src/synthetic.py::Model (currently synthetic-only runner)",
+    "no_formal_entrypoint": "No command provided to fit real pupil values; requires explicit Phase1 authorization."
+  }
+}

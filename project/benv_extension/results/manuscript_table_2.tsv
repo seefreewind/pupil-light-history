@@ -1,0 +1,6 @@
+Model	Brightening bias (mm)	Dimming bias (mm)	Bright minus dark (mm)
+M0	1.163034	-0.824732	1.987766
+MH	0.494985	-0.123167	0.618151
+M1	0.155800	0.192739	-0.036938
+MH_geo	0.402100	-0.089932	0.492032
+M1_arith	0.318148	0.079668	0.238480
